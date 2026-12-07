@@ -1,0 +1,22 @@
+cat << 'EOF' > .gitignore
+# Скомпилированные бинарники
+network_calc
+
+# Логи
+*.log
+backup_cron.log
+backup_systemd.log
+
+# Временные архивы
+*.tar.gz
+*.tmp
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# Файлы редакторов
+*~
+.vscode/
+.idea/
+EOF
