@@ -1,0 +1,16 @@
+mkdir -p configs
+cat << 'EOF' > configs/backup-lab.service
+[Unit]
+Description=Backup script to FTP server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /home/student/backup.sh /home/student 127.0.0.0/30
+User=student
+WorkingDirectory=/home/student
+
+[Install]
+WantedBy=multi-user.target
+EOF
