@@ -25,7 +25,7 @@ chmod +x network_calc
 ./network_calc 192.168.1.0/29
 ```
 
-Ожидаемый вывод:
+Вывод:
 ```
 192.168.1.1
 192.168.1.2
@@ -80,7 +80,14 @@ ls -l /home/ftpbackup/uploads/
 ### Через crontab
 
 ```bash
-crontab -1
+crontab -e
+
+SHELL=/bin/bash
+* * * * * /home/student/backup.sh /home/student 127.0.0.0/30 >> /home/student/backup_cron.log 2>&1
+```
+
+```bash
+crontab -l
 ```
 
 Вывод:
@@ -121,6 +128,8 @@ sudo journalctl -u backup-lab.service --no-pager -n 15
 ### Запуск через systemd
 
 ```bash
+sudo systemctl daemon-reload
+sudo systemctl start backup-lab.service
 sudo systemctl status backup-lab.service
 ```
 
@@ -138,6 +147,7 @@ Dec 08 15:37:54 DESKTOP-49916C7 bash[797]: Резервное копирован
 ### Запуск через crontab
 
 ```bash
+sudo service cron status
 cat /home/student/backup_cron.log
 ```
 
