@@ -1,5 +1,6 @@
 cat << 'EOF' > configs/crontab.example
 
-0 3 * * * /home/student/backup.sh /home/student 127.0.0.0/30 >> /home/student/backup_cron.log 2>&1
+SHELL=/bin/bash
+* * * * * /home/student/backup.sh /home/student 127.0.0.0/30 >> /home/student/backup_cron.log 2>&1
 
 EOF
